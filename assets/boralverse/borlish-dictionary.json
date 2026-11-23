@@ -26730,6 +26730,39 @@
     "et": "idiom attested from the late nineteenth century, literally \"out of (one's) socks\". Thought to have arisen in Damvath slang as a sexual metaphor (taking one's socks off prior to sleeping with someone), although in modern usage it is not considered at all obscene. The noun caucet \"sock\" is a diminutive of obsolete cauç \"hose, stockings, tights\", via Medieval Latin calcea from Classical calceus \"boot\"."
   },
   {
+    "lx": "des jaçol",
+    "senses": [
+      {
+        "ps": "adv",
+        "ge": [
+          "for some time",
+          "for ages",
+          "of old",
+          "since time immemorial"
+        ]
+      },
+      {
+        "ps": "interj",
+        "ge": [
+          "about time",
+          "at last",
+          "finally"
+        ],
+        "examples": [
+          {
+            "vernacular": "Jo connosc Laum des jaçol.",
+            "english": "I've known Will for ages."
+          }
+        ]
+      }
+    ],
+    "et": "Middle Borlish phrase of des \"out of\" < Latin dē ex and jaçol \"long ago\", an Old Borlish adverb of uncertain origin (perhaps ja de sol \"already sun\"?). The second sense comes from early modern legal usage, and the interjection is a twentieth-century innovation.",
+    "mn": [
+      "des",
+      "jaçol"
+    ]
+  },
+  {
     "lx": "des zefr",
     "senses": [
       {
@@ -33105,6 +33138,50 @@
     "et": "Old Borlish < Latin"
   },
   {
+    "lx": "entauthal",
+    "senses": [
+      {
+        "ps": "adj",
+        "ge": [
+          "local",
+          "context-dependent",
+          "indexical",
+          "site-specific"
+        ]
+      }
+    ],
+    "et": "nineteenth century, a learned coinage from Greek ἐνταῦθα • entaûtha \"here, there; then, at this point\", with the Latinate adjective suffix -al (see entauthaltað)",
+    "subentries": [
+      {
+        "lx": "entauthaltað",
+        "senses": [
+          {
+            "ps": "n",
+            "ge": [
+              "localism",
+              "subsidiarity",
+              "indexicality",
+              "deixis",
+              "context-dependence",
+              "place history",
+              "presentism",
+              "immediacy",
+              "here-and-nowness",
+              "site-specificity"
+            ],
+            "examples": [
+              {
+                "vernacular": "My maðr es historicour dell'entauthaltað de Monçating.",
+                "english": "My mother is a historian studying the Monçating area."
+              }
+            ]
+          }
+        ],
+        "et": "nineteenth century, noun from entauthal “local, context-dependent”, a learned coinage from Greek ἐνταῦθα • entaûtha “here, there; then, at this point”, with the Latinate adjective suffix -al. It became widely current only in the twentieth century, as a neutral alternative to vecin and vecintað, whose association with the ideology of Vicinity made them politically loaded. The cultural senses are seen some decades later, often with disparaging force (despite being the opposite of pantachualtað \"placelessness\", leading some commentators to remark that no work of art could satisfy modern critics)."
+      }
+    ]
+  },
+  {
     "lx": "enter",
     "senses": [
       {
@@ -33523,6 +33600,50 @@
       }
     ],
     "et": "Old Borlish < Latin"
+  },
+  {
+    "lx": "entrposson",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "intermediate step",
+          "middle stage",
+          "stepping stone",
+          "springboard",
+          "interim",
+          "caretaker",
+          "stand-in",
+          "passing tone"
+        ],
+        "examples": [
+          {
+            "vernacular": "L'oc empley no's for entrposson poll'agathin.",
+            "english": "This job is only a stepping stone for the minister."
+          }
+        ]
+      }
+    ],
+    "et": "early modern Borlish, a reshaping of Scholastic Latin interpositiō \"a putting between\" after native descendants entr- \"between\" and posson \"position\". Earliest uses are in logic and philosophy; the musical sense arises in the late seventeenth century, while the disparaging and political senses show up together two centuries later. See also the derived verb entrposson fair \"to lead (towards)\", literally \"to serve as a stepping stone\".",
+    "mn": [
+      "entr",
+      "posson"
+    ],
+    "subentries": [
+      {
+        "lx": "entrposson fair",
+        "senses": [
+          {
+            "ps": "r v",
+            "ge": [
+              "lead towards",
+              "serve as a stepping stone"
+            ]
+          }
+        ],
+        "et": "derived verb from entrposson with the light verb fair \"do, make\""
+      }
+    ]
   },
   {
     "lx": "entrpris",
@@ -67631,6 +67752,36 @@
     ]
   },
   {
+    "lx": "outrmort",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "afterlife",
+          "hereafter",
+          "heaven",
+          "underworld",
+          "netherworld",
+          "land of the dead",
+          "grave goods",
+          "jail",
+          "out"
+        ],
+        "examples": [
+          {
+            "vernacular": "Toccað! Tu's all'outrmort.",
+            "english": "Tagged! You're out!"
+          }
+        ]
+      }
+    ],
+    "et": "Middle Borlish compound of outr- \"beyond\" < Latin ultrā and mort \"death\" < Latin mors, probably a calque of the Ecclesiastical Latin phrase vīta ultrā mortem \"life beyond death\". The sense of a place, rather than a state, appears in early modern translations of classical and Malchassian texts, where it renders the underworlds of pagan religions. The archaeological sense comes from nineteenth-century antiquarian catalogues, and the children’s-game sense is recorded from the early twentieth century.",
+    "mn": [
+      "outr",
+      "mort"
+    ]
+  },
+  {
     "lx": "outrneyeðr",
     "senses": [
       {
@@ -67961,6 +68112,38 @@
       }
     ],
     "et": "Middle Borlish < Latin"
+  },
+  {
+    "lx": "pacentar",
+    "senses": [
+      {
+        "ps": "ar v",
+        "ge": [
+          "bear with",
+          "be patient with",
+          "put up with",
+          "endure",
+          "wait out",
+          "ride out",
+          "sit out",
+          "sit with",
+          "keep vigil over",
+          "rest",
+          "prove",
+          "leave to stand"
+        ],
+        "examples": [
+          {
+            "vernacular": "Nos pacentaum l'oraç ny tarn.",
+            "english": "We waited out the storm in the pub."
+          }
+        ]
+      }
+    ],
+    "et": "Middle Borlish verb derived from pacent \"patient\" < Latin patiēns, present participle of patior \"I suffer, I endure\". The earliest uses are in devotional writing, extended to storms and sieges in the early modern period, and to hospitals and cookery in the nineteenth century.",
+    "mn": [
+      "pacent"
+    ]
   },
   {
     "lx": "pachet",
@@ -68411,6 +68594,47 @@
     "et": "Middle Borlish, verbal derivation from panel \"panel; motif, template\", originally \"swatch of fabric, panel of wood\".",
     "mn": [
       "panel"
+    ]
+  },
+  {
+    "lx": "pantachual",
+    "senses": [
+      {
+        "ps": "adj",
+        "ge": [
+          "universal",
+          "context-independent",
+          "one-size-fits-all",
+          "placeless"
+        ]
+      }
+    ],
+    "et": "nineteenth century, a learned coinage from Greek πανταχοῦ • pantakhoû \"everywhere\", from πᾶς • pâs \"all\", with the Latinate adjective suffix -al (see pantachualtað)",
+    "subentries": [
+      {
+        "lx": "pantachualtað",
+        "senses": [
+          {
+            "ps": "n",
+            "ge": [
+              "universalism",
+              "context-independence",
+              "generality",
+              "world history",
+              "one-size-fits-all",
+              "panacea-mongering",
+              "placelessness"
+            ],
+            "examples": [
+              {
+                "vernacular": "Y novel quarvol fo improbað desig sy pantachualtað.",
+                "english": "The new airport was criticised for its placelessness."
+              }
+            ]
+          }
+        ],
+        "et": "nineteenth century, noun from pantachual \"universal, context-independent\", a learned coinage from Greek πανταχοῦ • pantakhoû \"everywhere\", from πᾶς • pâs \"all\", with the Latinate adjective suffix -al. Both words began in philosophical writing, but they became widely current only in the twentieth century, as neutral alternatives to ubicq and ubicqtað, whose association with the ideology of Ubiquity made them politically loaded. The historiographical sense is from the turn of the twentieth century, and the disparaging senses come from postwar criticism of art and architecture. It is often paired with its counterpart entauthaltað \"localism\"."
+      }
     ]
   },
   {
