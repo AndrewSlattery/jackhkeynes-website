@@ -1,4 +1,4 @@
 ---
 layout: null
 ---
-{{ site.data.vocab_test_text | jsonify }}
+{{ site.data.vocab_test.text | jsonify }}

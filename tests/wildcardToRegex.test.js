@@ -1,71 +1,49 @@
-const assert = require('assert');
 const { wildcardToRegex } = require('../assets/js/database.js');
 
-console.log('Running tests for wildcardToRegex...');
+describe('wildcardToRegex', () => {
+  test('returns empty string for empty input', () => {
+    expect(wildcardToRegex('')).toBe('');
+  });
 
-// Test 1: Empty input
-assert.strictEqual(wildcardToRegex(''), '');
+  test('passes through a plain word unchanged', () => {
+    expect(wildcardToRegex('apple')).toBe('apple');
+  });
 
-// Test 2: Basic string
-assert.strictEqual(wildcardToRegex('apple'), 'apple');
+  test('converts . wildcard to any non-space character', () => {
+    expect(wildcardToRegex('a.b')).toBe('a[^ ]b');
+  });
 
-// Test 3: Wildcard .
-// . becomes [^ ] (any non-space character)
-assert.strictEqual(wildcardToRegex('a.b'), 'a[^ ]b');
+  test('converts * wildcard to any sequence of characters', () => {
+    expect(wildcardToRegex('a*b')).toBe('a.*b');
+  });
 
-// Test 4: Wildcard *
-// * becomes .* (any sequence of characters)
-assert.strictEqual(wildcardToRegex('a*b'), 'a.*b');
+  test('converts leading and trailing quotes to start/end anchors', () => {
+    expect(wildcardToRegex('"start')).toBe('^start');
+    expect(wildcardToRegex('end"')).toBe('end$');
+    expect(wildcardToRegex('"both"')).toBe('^both$');
+  });
 
-// Test 5: Anchors
-// " at start becomes ^
-// " at end becomes $
-assert.strictEqual(wildcardToRegex('"start'), '^start');
-assert.strictEqual(wildcardToRegex('end"'), 'end$');
-assert.strictEqual(wildcardToRegex('"both"'), '^both$');
+  test('escapes regex metacharacters', () => {
+    const specialChars = '\\^$|?+()[]{}';
+    const expectedEscaped = '\\\\\\^\\$\\|\\?\\+\\(\\)\\[\\]\\{\\}';
+    expect(wildcardToRegex(specialChars)).toBe(expectedEscaped);
+  });
 
-// Test 6: Escaping special characters
-// These characters should be escaped: \ ^ $ | ? + ( ) [ ] { }
-const specialChars = '\\^$|?+()[]{}';
-// logic: replace(/([\\^$|?+()[\]{}])/g, '\\$1')
-// \ -> \\
-// ^ -> \^
-// $ -> \$
-// | -> \|
-// ? -> \?
-// + -> \+
-// ( -> \(
-// ) -> \)
-// [ -> \[
-// ] -> \]
-// { -> \{
-// } -> \}
-const expectedEscaped = '\\\\\\^\\$\\|\\?\\+\\(\\)\\[\\]\\{\\}';
-assert.strictEqual(wildcardToRegex(specialChars), expectedEscaped);
+  test('handles combined wildcards and anchors', () => {
+    expect(wildcardToRegex('a.b*c"')).toBe('a[^ ]b.*c$');
+  });
 
-// Test 7: Combinations
-assert.strictEqual(wildcardToRegex('a.b*c"'), 'a[^ ]b.*c$');
+  test('prevents regex injection via classes, groups, and quantifiers', () => {
+    expect(wildcardToRegex('[a-z]')).toBe('\\[a-z\\]');
+    expect(wildcardToRegex('(a|b)')).toBe('\\(a\\|b\\)');
+    expect(wildcardToRegex('a+')).toBe('a\\+');
+    expect(wildcardToRegex('a?')).toBe('a\\?');
+    expect(wildcardToRegex('a{3}')).toBe('a\\{3\\}');
+  });
 
-// Test 8: Verify Regex Safety
-// Ensure user cannot inject character classes
-assert.strictEqual(wildcardToRegex('[a-z]'), '\\[a-z\\]');
-
-// Ensure user cannot inject groups
-assert.strictEqual(wildcardToRegex('(a|b)'), '\\(a\\|b\\)');
-
-// Ensure user cannot inject quantifiers (except * which we handle)
-assert.strictEqual(wildcardToRegex('a+'), 'a\\+');
-assert.strictEqual(wildcardToRegex('a?'), 'a\\?');
-assert.strictEqual(wildcardToRegex('a{3}'), 'a\\{3\\}');
-
-// Test 9: Quote handling in middle
-// " in the middle should be treated as literal " (not escaped by regex replacement, but also not anchor)
-// The regex replacement does NOT list " as a special character to escape.
-// Is " special in regex? No.
-assert.strictEqual(wildcardToRegex('a"b'), 'a"b');
-// " at start but not end
-assert.strictEqual(wildcardToRegex('"a"b'), '^a"b');
-// " at end but not start
-assert.strictEqual(wildcardToRegex('a"b"'), 'a"b$');
-
-console.log('All tests passed!');
+  test('keeps quotes in the middle as literals', () => {
+    expect(wildcardToRegex('a"b')).toBe('a"b');
+    expect(wildcardToRegex('"a"b')).toBe('^a"b');
+    expect(wildcardToRegex('a"b"')).toBe('a"b$');
+  });
+});

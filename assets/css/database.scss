@@ -1,7 +1,12 @@
-// Clue database page — DataTables dark theme overrides
-// NOTE: This partial is NOT imported into main.scss. The database styles live
-// in assets/css/database.css (plain CSS) so they load AFTER the DataTables CSS.
-// This SCSS version is kept as a reference for variable-to-value mappings.
+---
+# Compiles to /assets/css/database.css, loaded after DataTables CSS on /cryptics/database/
+---
+
+@import "variables";
+
+// Clue database page — DataTables dark theme overrides.
+// Standalone stylesheet (not imported into assets/main.scss) so it loads AFTER
+// the external DataTables stylesheet and our dark-theme overrides take priority.
 
 // Loading state
 #loading-message {
@@ -53,7 +58,7 @@ table.dataTable.display tbody tr.odd > .sorting_2,
 table.dataTable.order-column.stripe tbody tr.odd > .sorting_2,
 table.dataTable.display tbody tr.odd > .sorting_3,
 table.dataTable.order-column.stripe tbody tr.odd > .sorting_3 {
-  background-color: #262626 !important;
+  background-color: $color-bg-card !important;
   box-shadow: none !important;
   color: $color-text-alt !important;
 }
@@ -100,25 +105,10 @@ table.dataTable tbody tr:hover td {
   white-space: nowrap;
 }
 
-// Controls (search, pagination)
-.dataTables_filter input {
-  background: $color-bg-input;
-  border: 1px solid $color-border;
-  border-radius: 4px;
-  color: $color-text-alt;
-  padding: 6px 10px;
-  margin-left: 8px;
-  outline: none;
-
-  &:focus {
-    border-color: $color-accent-alt;
-  }
-}
-
+// Controls (length / pagination)
 .dataTables_wrapper {
   .dataTables_length,
   .dataTables_length label,
-  .dataTables_filter,
   .dataTables_info,
   .dataTables_paginate {
     color: $color-text-muted !important;
@@ -153,17 +143,48 @@ table.dataTable tbody tr:hover td {
   }
 }
 
-// Regex checkbox
-.regex-control {
-  float: right;
-  margin-left: 15px;
-  color: $color-text-muted;
-  font-size: 0.9em;
-  padding-top: 6px;
-  cursor: pointer;
+// Per-column search inputs (thead .search-row)
+#cluesTable thead .search-row th {
+  background-color: $color-bg-input;
+  padding: 8px 6px;
+  border-bottom: 2px solid $color-border;
+  background-image: none;
+  cursor: default;
+}
 
-  input {
-    margin-right: 5px;
-    cursor: pointer;
+#cluesTable thead .search-row input {
+  width: 100%;
+  box-sizing: border-box;
+  background: $color-bg-dropdown;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  color: $color-text-alt;
+  padding: 5px 8px;
+  font-size: 0.9em;
+  outline: none;
+  font-family: inherit;
+
+  &:focus {
+    border-color: $color-accent-alt;
+  }
+
+  &::placeholder {
+    color: $color-border-hover;
+    font-style: italic;
+  }
+}
+
+// Search help text
+#search-help {
+  color: $color-text-muted;
+  font-size: 0.85em;
+  margin-bottom: 12px;
+
+  code {
+    background: $color-bg-input;
+    color: $color-accent-alt;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 1.05em;
   }
 }

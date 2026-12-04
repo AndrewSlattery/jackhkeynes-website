@@ -38,3 +38,22 @@ sass:
 dictionary_generator:
   db_path: "_data/external_dictionary/Borlish/Lexique Pro/Data/Borlish.db"
   output_path: "assets/boralverse/borlish-dictionary.json"
+
+# Keep repo docs, tooling, tests, and raw poem source texts out of _site/
+exclude:
+  - .jekyll-cache/
+  - .jekyll-metadata
+  - .sass-cache/
+  - README.md
+  - assets/README.md
+  - _data/README.md
+  - Gemfile
+  - Gemfile.lock
+  - gemfiles/
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - vendor/
+  - tests/
+  - serve-and-deploy.bat
+  - pages/poetry/**/*.txt

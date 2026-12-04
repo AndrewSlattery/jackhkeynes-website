@@ -1,4 +1,4 @@
-# Liquid filters for the Beowulf parallel-text pages (beowulf/<part>/).
+# Liquid filters for the Beowulf parallel-text pages (pages/poetry/beowulf/<part>/).
 #
 # Each part keeps its text in three plain files — translation.txt,
 # original.txt, gloss.txt — with stanzas separated by blank lines.

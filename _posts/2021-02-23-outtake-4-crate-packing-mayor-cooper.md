@@ -13,8 +13,8 @@ Hello everyone! For this outtake, a new style of puzzle I've seen called "Crate 
 <br>
 Good luck!
 <br>
-<a href="/assets/misc/outtake-4-crate-packing-mayor-cooper-1.png">solution</a>
+<a href="/assets/attachments/outtake-4-crate-packing-mayor-cooper-1.png">solution</a>
 
 <hr>
-<div class="separator" style="clear: both;"><a href="/assets/misc/outtake-4-crate-packing-mayor-cooper-2.png" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" data-original-height="1209" data-original-width="2600" src="/assets/misc/outtake-4-crate-packing-mayor-cooper-2.png"/></a></div>
+<div class="separator" style="clear: both;"><a href="/assets/attachments/outtake-4-crate-packing-mayor-cooper-2.png" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" data-original-height="1209" data-original-width="2600" src="/assets/attachments/outtake-4-crate-packing-mayor-cooper-2.png"/></a></div>
 

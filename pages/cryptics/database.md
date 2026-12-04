@@ -9,7 +9,7 @@ permalink: /cryptics/database/
 
 <div id="loading-message">Loading Clue Database...</div>
 
-<div id="clue-db-wrapper">
+<div id="clue-db-wrapper" data-json-url="{{ '/assets/data/clues.json' | relative_url }}">
   <p id="search-help">
     Search tips: <code>.</code> = any single character,
     <code>*</code> = any sequence of characters,

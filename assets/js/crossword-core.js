@@ -58,7 +58,7 @@
     for (var i = 0; i < PUZZLE_FOLDERS.length; i++) {
       if (PUZZLE_FOLDERS[i].test.test(name)) return PUZZLE_FOLDERS[i].dir;
     }
-    return 'other';   // one-offs: "American Grid 1", "SudoCross 1", …
+    return 'other';   // one-offs: "SudoCross 1", …
   }
 
   function puzzleUrl(name) {

@@ -2,14 +2,14 @@
 layout: null
 ---
 {
-  "guessing_c": {{ site.data.vocab_test_params.guessing_c }},
-  "total_attested": {{ site.data.vocab_test_params.total_attested }},
-  "total_lemmas": {{ site.data.vocab_test_params.total_lemmas }},
-  "zipf_curve": {{ site.data.vocab_test_params.zipf_curve | jsonify }},
+  "guessing_c": {{ site.data.vocab_test.params.guessing_c }},
+  "total_attested": {{ site.data.vocab_test.params.total_attested }},
+  "total_lemmas": {{ site.data.vocab_test.params.total_lemmas }},
+  "zipf_curve": {{ site.data.vocab_test.params.zipf_curve | jsonify }},
   "rounds": [
     {% assign round_files = "common,less_common,rare,abstruse,obscurantist" | split: "," %}
     {% for rf in round_files %}
-      {{ site.data.vocab_test_rounds[rf] | jsonify }}{% unless forloop.last %},{% endunless %}
+      {{ site.data.vocab_test.rounds[rf] | jsonify }}{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }

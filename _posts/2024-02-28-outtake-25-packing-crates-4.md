@@ -9,6 +9,6 @@ Hello everyone! For this outtake, another 'Crate Packing' puzzle! :D The rules a
 2. each crate (A-Ū) contains a single word, clued on the right alphabetically by answer.<br>
 Good luck!<br>
 <br>
-Spreadsheet version: [Download Spreadsheet](/assets/misc/outtake-25-packing-crates-4-1.xlsx)
-Answers: [Download Answers](/assets/misc/outtake-25-packing-crates-4-2.png)
+Spreadsheet version: [Download Spreadsheet](/assets/attachments/outtake-25-packing-crates-4-1.xlsx)
+Answers: [Download Answers](/assets/attachments/outtake-25-packing-crates-4-2.png)
 

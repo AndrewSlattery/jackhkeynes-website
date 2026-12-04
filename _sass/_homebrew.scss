@@ -1,7 +1,7 @@
 // ── Homebrew D&D pages ───────────────────────────────────────────────────────
 //
-// Layout for the homebrew subclass and species pages (dnd/homebrew/*.md, which
-// use _layouts/homebrew.html) and the section index (dnd/index.md).
+// Layout for the homebrew subclass and species pages (pages/dnd/homebrew/*.md, which
+// use _layouts/homebrew.html) and the section index (pages/dnd/index.md).
 //
 // A page is one .hb-columns flow: the title block, the flavour text, then a
 // run of .hb-feature blocks. CSS multicolumn fits as many ~22em columns as the
@@ -346,7 +346,7 @@ $hb-wide-width: unquote("min(96vw, 1700px)");
   }
 }
 
-// ── Panel grid (pages with `panels: true`, e.g. dnd/homebrew/backgrounds.md) ─
+// ── Panel grid (pages with `panels: true`, e.g. pages/dnd/homebrew/backgrounds.md) ─
 // Discrete cards for parallel entries (such as a set of backgrounds) that read
 // better side by side than packed into a continuous multi-column flow.
 
@@ -408,7 +408,7 @@ $hb-wide-width: unquote("min(96vw, 1700px)");
   > :last-child { margin-bottom: 0; }
 }
 
-// ── Section index (dnd/index.md) ─────────────────────────────────────────────
+// ── Section index (pages/dnd/index.md) ───────────────────────────────────────
 
 .hb-index {
   // auto-fit rather than auto-fill: three cards stretch to fill the row

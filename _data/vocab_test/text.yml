@@ -1,6 +1,6 @@
 # All user-facing copy for the vocabulary size test (/vocab-test/).
 # Edit this file to change wording — assets/data/vocab-test-text.json re-serves
-# it to the browser at build time (see ARCHITECTURE.md), and
+# it to the browser at build time (see README.md), and
 # assets/js/vocab-test.js only supplies the {placeholder} values noted below.
 # It never hardcodes wording itself.
 

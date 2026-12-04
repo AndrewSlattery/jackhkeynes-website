@@ -1,18 +1,18 @@
-# `_data/` — source data you edit (build-time only)
+# `_data/` — build-time source data (never published)
 
-Files here are **source you edit**. Jekyll auto-loads every `.csv` / `.yml` /
-`.json` in this folder into the `site.data` variable at build time. **Nothing here
-is ever published** — none of it is downloadable from the live site.
+Files here are **human-edited source data**. Jekyll auto-loads `.csv`, `.yml`,
+and `.json` files in this folder into `site.data.*` at build time. **Nothing
+here is copied into `_site/` or downloadable from the live site.**
 
-Put hand-edited data here: clue lists (`.csv`), indicator word lists
-(`indicators/*.yml`), the header menu (`navigation.yml`).
+| Path | Role |
+|---|---|
+| `navigation.yml` | Header menu items (`site.data.navigation` → `_includes/header.html`) |
+| `clues.csv` | Master clue database (`site.data.clues` → `assets/data/clues.json`) |
+| `indicators/*.yml` | Wordplay indicator lists (`site.data.indicators.*` → `assets/data/indicators.json`) |
+| `vocab_test/` | Vocab test parameters (`params.yml`), UI copy (`text.yml`), and word-list rounds (`rounds/*.yml`) → `assets/data/vocab-test-*.json` |
+| `external_dictionary/` | Git submodule (`AndrewSlattery/Boralverse`). Skipped by Jekyll's `DataReader` via `_plugins/skip_external_data.rb`; read directly by `_plugins/dictionary_generator.rb` and `_plugins/boralverse_wiki_generator.rb`. |
 
-Do **not** put browser-facing files here (JS, CSS, images, fetched JSON) — those
-go in `assets/`. The generated JSON the site serves (e.g.
-`assets/data/clues.json`) is built *from* these files; edit the source here, and
-the JSON regenerates on the next build.
+Do **not** put browser-facing files (CSS, JS, images, fetched JSON) here — those
+belong in `assets/`.
 
-`external_dictionary/` is a git submodule and is intentionally skipped by the data
-loader (see `_plugins/skip_external_data.rb`).
-
-See [`/ARCHITECTURE.md`](../ARCHITECTURE.md) for the full explanation.
+See [`/README.md`](../README.md) for the full repository layout and build pipeline.

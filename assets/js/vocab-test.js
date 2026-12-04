@@ -9,7 +9,7 @@
 // mid-test resumes where the solver left off, and refreshing after finishing
 // re-shows the result (until "Try again" is clicked).
 // Vanilla JS, no dependencies. Styling lives in _sass/_vocab-test.scss.
-// All copy lives in _data/vocab_test_text.yml (served as vocab-test-text.json) —
+// All copy lives in _data/vocab_test/text.yml (served as vocab-test-text.json) —
 // this file only supplies the dynamic values it's templated with.
 //
 // Embed:  <div id="vocab-test-app" data-json-url="/assets/data/vocab-test-data.json"

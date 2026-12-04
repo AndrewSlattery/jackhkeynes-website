@@ -33,14 +33,4 @@
     <script src="{{ '/assets/js/crossword-core.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/spiral-puzzle.js' | relative_url }}"></script>
   </div>
-{% elsif page.puzzle_id %}
-  <div class="puzzle-embed">
-    <iframe
-      height="700px"
-      width="100%"
-      allow="web-share; fullscreen"
-      src="https://puzzleme.amuselabs.com/pmm/crossword?id={{ page.puzzle_id }}&set={{ page.puzzle_set }}&embed=1"
-      aria-label="Puzzle Me Game">
-    </iframe>
-  </div>
 {% endif %}

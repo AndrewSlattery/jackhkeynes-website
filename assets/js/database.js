@@ -73,10 +73,13 @@ if (typeof $ !== 'undefined') {
 
   $(document).ready(function () {
 
+    var wrapper = document.getElementById('clue-db-wrapper');
+    var cluesUrl = (wrapper && wrapper.getAttribute('data-json-url')) || '/assets/data/clues.json';
+
     var table = $('#cluesTable').DataTable({
       "dom": "lrtip",
       "ajax": {
-        "url": "/assets/data/clues.json",
+        "url": cluesUrl,
         "dataSrc": ""
       },
       "columns": [
