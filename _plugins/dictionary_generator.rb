@@ -11,7 +11,7 @@ module Jekyll
       config = site.config['dictionary_generator'] || {}
 
       # Input: The .db file in your submodule
-      db_relative_path = config['db_path'] || "_data/external_dictionary/Borlish/Lexique Pro/Data/Borlish.db"
+      db_relative_path = config['db_path'] || "_data/external_dictionary/Languages/Borlish/Lexicon/Borlish.db"
       db_path = File.join(site.source, db_relative_path)
 
       # Output: Where you want the JSON file to appear

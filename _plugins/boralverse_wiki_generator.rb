@@ -8,7 +8,7 @@ module Jekyll
     safe true
     priority :high
 
-    VAULT_RELATIVE = "_data/external_dictionary/Borlish/Obsidian/Boralverse"
+    VAULT_RELATIVE = "_data/external_dictionary/Vault"
     OUTPUT_RELATIVE = "assets/boralverse/boralverse-wiki.json"
 
     def generate(site)

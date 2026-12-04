@@ -87,8 +87,8 @@ Merging them breaks the site in either direction:
 
 2. **`assets/boralverse/*.json` (Ruby plugin output — cached on disk):**
    Generated from the `_data/external_dictionary/` git submodule by `_plugins/dictionary_generator.rb` and `_plugins/boralverse_wiki_generator.rb` (with mtime caching so rebuilds stay fast):
-   - `assets/boralverse/borlish-dictionary.json` ← `_data/external_dictionary/Borlish/Lexique Pro/Data/Borlish.db`
-   - `assets/boralverse/boralverse-wiki.json` ← `_data/external_dictionary/Borlish/Obsidian/Boralverse/**/*.md`
+   - `assets/boralverse/borlish-dictionary.json` ← `_data/external_dictionary/Languages/Borlish/Lexicon/Borlish.db`
+   - `assets/boralverse/boralverse-wiki.json` ← `_data/external_dictionary/Vault/**/*.md`
 
    Because `_data/external_dictionary/` is a full external repository containing non-Jekyll YAML/TSV/JSON files, `_plugins/skip_external_data.rb` tells Jekyll's default `DataReader` to skip it while allowing the two Ruby plugins above to read it directly.
 
