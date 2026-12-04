@@ -346,6 +346,68 @@ $hb-wide-width: unquote("min(96vw, 1700px)");
   }
 }
 
+// ── Panel grid (pages with `panels: true`, e.g. dnd/homebrew/backgrounds.md) ─
+// Discrete cards for parallel entries (such as a set of backgrounds) that read
+// better side by side than packed into a continuous multi-column flow.
+
+.hb-intro {
+  max-width: 52em;
+  margin-bottom: 1.25em;
+  color: $color-text-dim;
+
+  p:last-child { margin-bottom: 0; }
+}
+
+.hb-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1em;
+  margin-bottom: $spacing-unit;
+
+  @media screen and (min-width: 720px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (min-width: 1400px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hb-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1em 1.25em;
+  border: 1px solid $color-border;
+  border-radius: 4px;
+  background-color: $color-bg-card;
+
+  h2 {
+    margin: 0 0 0.65em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid $color-border;
+    font-size: 1.18em;
+    font-weight: 600;
+    color: $color-text-alt;
+  }
+
+  .hb-statline {
+    font-size: 0.92em;
+    row-gap: 0.32em;
+    margin-bottom: 0.75em;
+  }
+
+  .hb-panel-flavour {
+    padding-top: 0.75em;
+    border-top: 1px solid $color-border-faint;
+    font-size: 0.93em;
+    color: $color-text-dim;
+
+    p:last-child { margin-bottom: 0; }
+  }
+
+  > :last-child { margin-bottom: 0; }
+}
+
 // ── Section index (dnd/index.md) ─────────────────────────────────────────────
 
 .hb-index {
