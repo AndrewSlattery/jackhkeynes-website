@@ -62,12 +62,14 @@
 
 .dict-mode-toggle {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
 
   label {
     cursor: pointer;
     font-weight: 400;
     color: $color-text;
+    white-space: nowrap;
   }
 }
 

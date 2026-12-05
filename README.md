@@ -107,7 +107,7 @@ Every standalone page lives under `pages/` grouped by topic, and declares an exp
 - **Scattered Stars** (`pages/scattered-stars/clock.md`): unlisted metric-time clock at `/scattered-stars/clock/` (`zigzag-clock.js`).
 
 ### Crosswords (`_posts/`, `_bluejacket/`, `assets/ipuz/`, `assets/parses/`, `assets/attachments/`)
-- **Posts** live in `_posts/` and render with `_layouts/post.html` (puzzle embed, prev/next nav, year archives, Cusdis comments, and archived comments separated by `<!-- archived-comments -->`).
+- **Posts** live in `_posts/` and render with `_layouts/post.html` (puzzle embed, prev/next nav, year archives, and archived comments separated by `<!-- archived-comments -->`).
 - **Bluejacket puzzles** live in `_bluejacket/` (`01.md` … `13.md`) and default to `_layouts/bluejacket-post.html` via `_config.yml`.
 - **Puzzle widgets** are selected automatically by `_includes/puzzle-embed.html` from front matter:
   - `puzzle_number` → standard blocked grid (`crossword.js`)

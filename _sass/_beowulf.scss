@@ -10,15 +10,15 @@
 .bw-parallel {
   display: grid;
   // Two-column layout (translation | Old English) while the gloss column is
-  // disabled. The columns are sized to their content and left-aligned, so the
-  // two texts sit close together with a real column-gap between them rather
-  // than being stretched across the full page width (which left a wide empty
-  // band in the middle). Restore `1fr 1fr 1.35fr` — and the width breakout
-  // below — when re-enabling the gloss in _includes/beowulf-part.html.
-  grid-template-columns: max-content max-content;
+  // disabled. minmax(0, max-content) keeps columns snug while allowing lines
+  // to wrap on narrower screens rather than overflowing. Restore `1fr 1fr 1.35fr`
+  // — and the width breakout below — when re-enabling the gloss in
+  // _includes/beowulf-part.html.
+  grid-template-columns: repeat(2, minmax(0, max-content));
   justify-content: start;
-  column-gap: 2.5em;
+  column-gap: 3.2em;
   row-gap: 2.2em;
+  padding-left: 2.4em; // reserve gutter for hanging marginal line numbers
   margin: 1.6em 0;
 
   // Break out of the site wrapper ($content-width) to give the three columns
@@ -106,6 +106,7 @@
   .bw-parallel {
     grid-template-columns: 1fr;
     row-gap: 1em;
+    padding-left: 0;
 
     .bw-head { display: none; }
 
@@ -125,8 +126,12 @@
     .bw-oe::before { content: "Old English"; }
     .bw-il::before { content: "Gloss"; }
 
-    // End-of-block separation now that blocks stack.
+    // End-of-block separation now that blocks stack. When the gloss column
+    // (.bw-il) is disabled, .bw-oe ends each verse paragraph; if .bw-il is
+    // present immediately after .bw-oe, move the separation to .bw-il instead.
+    .bw-oe,
     .bw-il { margin-bottom: 2em; }
+    .bw-oe:has(+ .bw-il) { margin-bottom: 0; }
 
     // No margin to hang the numbers in; tuck them inline instead.
     .bw-tr .l[data-n]::before,

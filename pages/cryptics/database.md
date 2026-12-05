@@ -17,23 +17,25 @@ permalink: /cryptics/database/
     Searches are case-insensitive.
   </p>
 
-  <table id="cluesTable" class="display">
-    <thead>
-      <tr class="header-row">
-        <th style="width: 10%;">Grid #</th>
-        <th style="width: 50%;">Clue</th>
-        <th style="width: 25%;">Answer</th>
-        <th style="width: 15%;">Enum</th>
-      </tr>
-      <tr class="search-row">
-        <th><input type="text" placeholder="Grid #" data-column="0" /></th>
-        <th><input type="text" placeholder="Clue" data-column="1" /></th>
-        <th><input type="text" placeholder="Answer" data-column="2" /></th>
-        <th><input type="text" placeholder="Enum" data-column="3" /></th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+  <div class="clue-db-table-wrap">
+    <table id="cluesTable" class="display" style="width: 100%;">
+      <thead>
+        <tr class="header-row">
+          <th style="width: 10%;">Grid #</th>
+          <th style="width: 50%;">Clue</th>
+          <th style="width: 25%;">Answer</th>
+          <th style="width: 15%;">Enum</th>
+        </tr>
+        <tr class="search-row">
+          <th><input type="text" placeholder="Grid #" data-column="0" /></th>
+          <th><input type="text" placeholder="Clue" data-column="1" /></th>
+          <th><input type="text" placeholder="Answer" data-column="2" /></th>
+          <th><input type="text" placeholder="Enum" data-column="3" /></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 </div>
 
 <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

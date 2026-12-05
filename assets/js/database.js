@@ -78,6 +78,7 @@ if (typeof $ !== 'undefined') {
 
     var table = $('#cluesTable').DataTable({
       "dom": "lrtip",
+      "autoWidth": false,
       "ajax": {
         "url": cluesUrl,
         "dataSrc": ""
@@ -110,12 +111,15 @@ if (typeof $ !== 'undefined') {
         "loadingRecords": "Loading..."
       },
       "initComplete": function () {
+        var api = this.api();
         $('#cluesTable thead .search-row th').on('click', function (e) {
           e.stopPropagation();
         });
 
         $('#loading-message').hide();
-        $('#clue-db-wrapper').fadeIn();
+        $('#clue-db-wrapper').fadeIn(function () {
+          api.columns.adjust();
+        });
       }
     });
 

@@ -5,7 +5,9 @@ permalink: /boralverse/wiki/
 description: An encyclopaedia of the Boralverse alternate history setting
 ---
 
-| [Borlish dictionary](/boralverse/borlish-dictionary/) |
+<nav class="subpage-links" aria-label="Boralverse sections">
+  <a href="{{ '/boralverse/borlish-dictionary/' | relative_url }}">Borlish dictionary</a>
+</nav>
 
 <div id="bv-wiki" class="bv-wiki" data-fetch-url="{{ '/assets/boralverse/boralverse-wiki.json' | relative_url }}">
 

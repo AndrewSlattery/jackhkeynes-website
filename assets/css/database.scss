@@ -24,11 +24,18 @@
   font-size: 0.95em;
 }
 
+.clue-db-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
 // Table base
 table.dataTable {
   background-color: $color-bg-dropdown;
   border-collapse: collapse;
-  width: 100%;
+  width: 100% !important;
+  min-width: 560px;
+  box-sizing: border-box;
   border: 1px solid $color-border;
 }
 
@@ -37,9 +44,10 @@ table.dataTable thead th {
   background-color: $color-bg-input;
   color: $color-accent-alt;
   border-bottom: 2px solid $color-border;
-  padding: 12px 10px;
+  padding: 12px 26px 12px 10px;
   text-align: left;
   font-weight: bold;
+  white-space: nowrap;
 }
 
 // Cells
@@ -92,14 +100,14 @@ table.dataTable tbody tr:hover td {
   color: $color-text-white;
 }
 
-// Column specifics
-.answer-col {
+// Column specifics (scoped to tbody td so DataTables doesn't restyle <th> headers)
+table.dataTable tbody td.answer-col {
   font-family: monospace;
   font-weight: bold;
   letter-spacing: 0.05em;
 }
 
-.enum-col {
+table.dataTable tbody td.enum-col {
   font-size: 0.85em;
   color: $color-text-muted !important;
   white-space: nowrap;

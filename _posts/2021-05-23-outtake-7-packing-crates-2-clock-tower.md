@@ -15,5 +15,5 @@ Spreadsheet version: <a href="/assets/attachments/outtake-7-packing-crates-2-clo
 Answers: <a href="/assets/attachments/outtake-7-packing-crates-2-clock-tower-2.png" target="_blank" rel="nofollow">crates 2 answers.png</a> <br>
 Full puzzle image: <a href="/assets/attachments/outtake-7-packing-crates-2-clock-tower-3.png" target="_blank" rel="nofollow">crates 2 puzzle.png</a>
 <br>
-<div class="separator" style="clear: both;"><a href="/assets/attachments/outtake-7-packing-crates-2-clock-tower-4.png" style="display: block; padding: 1em 0; text-align: center; clear: left; float: left;"><img alt="" border="0" width="400" data-original-height="644" data-original-width="1838" src="/assets/attachments/outtake-7-packing-crates-2-clock-tower-4.png"/></a></div>
+<div class="separator" style="clear: both;"><a href="/assets/attachments/outtake-7-packing-crates-2-clock-tower-4.png" style="display: block; padding: 1em 0; text-align: center;"><img alt="" border="0" width="400" data-original-height="644" data-original-width="1838" src="/assets/attachments/outtake-7-packing-crates-2-clock-tower-4.png"/></a></div>
 

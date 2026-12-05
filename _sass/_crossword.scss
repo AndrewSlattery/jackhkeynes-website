@@ -39,6 +39,7 @@
 
   // ── Light theme override ──────────────────────────────────────────
   &.xw-light {
+    color-scheme: light;
     --xw-bg:              #f0f0f0;
     --xw-bg-cell:         #ffffff;
     --xw-bg-black:        #1c1c1c;
@@ -970,27 +971,12 @@
 }
 
 // ── Print / save-as-PDF ────────────────────────────────────────────
-// A dedicated `.xw-print-overlay` element is built in JS at print-time
-// (see printPDF() in crossword-core.js). It's positioned off-screen for
-// measurement, then revealed via @media print rules below. The overlay
-// is sized to the A4 landscape printable area so the live widget's CSS
-// (which uses container queries) renders the grid at the right scale.
-
-// The overlay is sized well short of the full A4 landscape page in the
-// vertical axis because every major browser (Firefox, Chrome, Edge)
-// silently enforces a minimum top/bottom margin (~12.7mm = 0.5 inch)
-// whenever the user has "Print headers and footers" enabled in their
-// print dialog — regardless of @page rules. Sizing the overlay at
-// 295×178mm fits in the available area whether headers are on or off,
-// at the cost of ~30mm of blank vertical space at the bottom of the
-// page when they're disabled.
-//
-// The cushion on the horizontal axis is only 2mm because browsers
-// don't reserve side margins for headers/footers.
-@page {
-  size: 297mm 210mm;
-  margin: 0;
-}
+// A dedicated `.xw-print-overlay` element is built in JS at export time
+// (see printPDF() in crossword-core.js) and snapshotted client-side via
+// html2canvas + jsPDF. It is sized to the A4 landscape printable area
+// (295×178mm) so the live widget's container-query CSS renders the grid
+// at the right scale and clears browser header/footer print margins when
+// the resulting PDF is printed.
 
 .xw-print-overlay.xw-widget {
   position: fixed;
@@ -1156,41 +1142,4 @@
   .xw-print-clue-text { flex: 1 1 auto; }
 
   .xw-print-clue-enum { color: #555; }
-}
-
-@media print {
-  // Zero margins and hard-clip the document to a single A4 landscape
-  // page so nothing — neither a rounded subpixel edge nor a stray body
-  // margin — can spill into a second page.
-  html, body {
-    margin:  0 !important;
-    padding: 0 !important;
-    width:   297mm !important;
-    height:  180mm !important;
-    max-width:  297mm !important;
-    max-height: 180mm !important;
-    overflow: hidden !important;
-    background: #ffffff !important;
-  }
-
-  // Hide everything except the print overlay.
-  body > *:not(.xw-print-overlay) { display: none !important; }
-
-  .xw-print-overlay.xw-widget {
-    // Anchor to the top-left of the page so default body margins can't
-    // shift the overlay downward.
-    position: absolute !important;
-    top:  0 !important;
-    left: 0 !important;
-    width:  295mm !important;
-    height: 178mm !important;
-    max-height: 178mm !important;
-    overflow: hidden !important;
-    page-break-after:  avoid !important;
-    page-break-before: avoid !important;
-    page-break-inside: avoid !important;
-    break-after:  avoid !important;
-    break-before: avoid !important;
-    break-inside: avoid !important;
-  }
 }

@@ -21,15 +21,16 @@
   display: grid;
   // Columns sized to their content and left-aligned, so the texts sit close
   // together with a real gap between them rather than being stretched across
-  // the full page width.
-  grid-template-columns: max-content max-content;
+  // the full page width. minmax(0, max-content) lets columns wrap gracefully
+  // on intermediate widths (901–1130px) instead of overflowing horizontally.
+  grid-template-columns: repeat(2, minmax(0, max-content));
   justify-content: start;
   column-gap: 3em;
   row-gap: 1.8em;
   margin: 1.6em 0;
 
   &.poem-parallel--3 {
-    grid-template-columns: max-content max-content max-content;
+    grid-template-columns: repeat(3, minmax(0, max-content));
     column-gap: 2.5em;
   }
 
@@ -70,10 +71,13 @@
       margin-bottom: 0.3em;
     }
 
-    // End-of-stanza separation now that the blocks stack. :last-child covers
-    // the two-column case, where the second column ends each stanza.
-    .poem-col3,
-    .poem-col:last-child { margin-bottom: 2em; }
+    // End-of-stanza separation now that the blocks stack. In 3-column poems
+    // .poem-col3 ends each stanza; in 2-column poems .poem-col2 ends each stanza.
+    .poem-col3 { margin-bottom: 2em; }
+  }
+
+  .poem-parallel:not(.poem-parallel--3) .poem-col2 {
+    margin-bottom: 2em;
   }
 }
 

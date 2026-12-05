@@ -14,23 +14,23 @@ permalink: /
 
 [Bluejacket](/cryptics/bluejacket/) — Crosswords published under the pseudonym *Bluejacket*.
 
-[Clue Database](/cryptics/database/) – A searchable archive of clues I have written.
+[Clue Database](/cryptics/database/) — A searchable archive of clues I have written.
 
-[Cryptic Indicators](/cryptics/indicators/) – Lists of cryptic wordplay indicators.
+[Cryptic Indicators](/cryptics/indicators/) — Lists of cryptic wordplay indicators.
 
 </section>
 
 <section class="home-section" markdown="1">
 
-## Boralverse - Alternate History Setting
+## Boralverse — Alternate History Setting
 
-[Overview](/boralverse/) – An overview of the Boralverse setting.
+[Overview](/boralverse/) — An overview of the Boralverse setting.
 
-[Borlish](/boralverse/borlish-dictionary/) – A dictionary of the Borlish language.
+[Borlish](/boralverse/borlish-dictionary/) — A dictionary of the Borlish language.
 
-[Wiki](/boralverse/wiki/) – A searchable wiki of information of the alternate history setting.
+[Wiki](/boralverse/wiki/) — A searchable wiki of information of the alternate history setting.
 
-[Tumblr](https://tumblr.com/jackhkeynes) – My external Tumblr blog.
+[Tumblr](https://tumblr.com/jackhkeynes) — My external Tumblr blog.
 
 </section>
 
@@ -52,9 +52,9 @@ permalink: /
 
 ## Everything Else
 
-[D&D Homebrew](/dnd/) – Homebrew material for Dungeons and Dragons (2024).
+[D&D Homebrew](/dnd/) — Homebrew material for Dungeons and Dragons (2024).
 
-[English Vocab Test](/vocab-test/) - A 50-question vocab test which uses a sigmoid model.
+[English Vocab Test](/vocab-test/) — A 50-question vocab test which uses a sigmoid model.
 
 </section>
 
