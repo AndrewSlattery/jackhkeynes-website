@@ -75242,6 +75242,48 @@
     ]
   },
   {
+    "lx": "pouvr an taber",
+    "senses": [
+      {
+        "ps": "adj",
+        "ge": [
+          "ten a penny",
+          "a dime a dozen",
+          "dirt cheap",
+          "run-of-the-mill",
+          "garden-variety",
+          "common-or-garden",
+          "bog-standard",
+          "tinpot",
+          "two-bit",
+          "tuppenny-ha'penny",
+          "small-time",
+          "penny-ante",
+          "low-stakes",
+          "common as muck",
+          "coarse",
+          "low-bred",
+          "rough-mannered",
+          "vulgar",
+          "too cheap to meter",
+          "unmetered",
+          "free as air"
+        ],
+        "examples": [
+          {
+            "vernacular": "Cuidour son pouvr an taber, ma bon astuç son rar.",
+            "english": "Pundits are ten a penny, but good advice is rare."
+          }
+        ]
+      }
+    ],
+    "et": "idiom literally meaning \"dust at a tabre\", thought to originate in the early modern period among grocers or spice-traders. The noun pouvr \"dust, powder\" descends from Latin pulvis, while the taber \"tabre\" is a unit of heft (once restricted to spices; now standardised to a hundred dime-ounces) named after the mann of Tabres. The early modern sense \"commonplace\" was turned on people and institutions in the political invective of the eighteenth and nineteenth centuries. The \"common as muck\" sense was probably reinforced by the homonym pouvr \"folk\", and the last sense dates from twentieth-century debates over public utilities.",
+    "mn": [
+      "pouvr 2",
+      "taber"
+    ]
+  },
+  {
     "lx": "pouvr neir",
     "senses": [
       {
@@ -95075,7 +95117,7 @@
         ]
       }
     ],
-    "et": "from the city of Tabris and the Persian mass the mann"
+    "et": "originally a merchants' weight for spices, taking its name from the city of Tabres and its approximate value from the Persian mass the mann. It was standardised in the nineteenth century as a dime unit of a hundred ounces."
   },
   {
     "lx": "tablaur",
