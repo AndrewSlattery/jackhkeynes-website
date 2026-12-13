@@ -1308,7 +1308,7 @@
         "examples": [
           {
             "vernacular": "Y justiçour absoloirn my grandmaðr poll'ig delit a blasmant.",
-            "english": "[i ˌʒɪstɪˈʣʊː‿ˌʀabzʊˈlɔjɐŋ mi gʀɐmˈmaðɐ pʊˌlaj dɪˈlɪt a blɐˈzmant]"
+            "english": "[i ˌʒɪstɪˈtsʊː‿ˌʀabzʊˈlɔjɐŋ mi gʀɐmˈmaðɐ pʊˌlaj dɪˈlɪt a blɐˈzmant]"
           }
         ]
       }
@@ -6105,7 +6105,7 @@
     "et": "Latin"
   },
   {
-    "lx": "aquifex",
+    "lx": "aquifer",
     "senses": [
       {
         "ps": "n",
@@ -13798,6 +13798,55 @@
       }
     ],
     "et": "Old Borlish < Latin"
+  },
+  {
+    "lx": "cambion",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "changeling",
+          "odd duck",
+          "oddball",
+          "misfit",
+          "weirdo",
+          "freak",
+          "creep",
+          "radioisotope",
+          "radionuclide",
+          "radiocarbon",
+          "carbon-14"
+        ],
+        "examples": [
+          {
+            "vernacular": "Y regest de cambion mostrau l'eld poll'ossatur.",
+            "english": "Carbon-14 dating revealed the age of the skeleton."
+          }
+        ]
+      }
+    ],
+    "et": "a learned borrowing from Scholastic Latin cambiō, cambiōnis \"one exchanged\", a noun derived from cambiō \"I exchange\", the same root as inherited cambir \"exchange, swap\". The word is first attested in the Danish physician Hemming Bulde's De Cambionibus, from where it entered general use, supplanting several dialect terms for changelings. The sense of an oddball is probably early modern, and has ever since been used in affectionate, patronising and insulting ways. The physical sense arose after the discovery in 1911 that radioactive decay transmutes one element into another. The final sense is clipped from cambion de hougl \"changeling of carbon\", which was popularised along with radiocarbon dating (compare Merch cambion o'coke).",
+    "mn": [
+      "cambir"
+    ],
+    "subentries": [
+      {
+        "lx": "cambion de hougl",
+        "senses": [
+          {
+            "ps": "n",
+            "ge": [
+              "radiocarbon",
+              "carbon-14"
+            ]
+          }
+        ],
+        "et": "literally \"changeling of carbon\", the unclipped form of cambion in its final sense (compare Merch cambion o'coke).",
+        "mn": [
+          "hougl"
+        ]
+      }
+    ]
   },
   {
     "lx": "cambir",
@@ -37230,6 +37279,36 @@
     "et": "Old Borlish"
   },
   {
+    "lx": "firvold",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "sixteenmo",
+          "sextodecimo",
+          "chapbook",
+          "almanac",
+          "prayer book",
+          "book of hours",
+          "pocket notebook",
+          "jotter",
+          "commonplace book",
+          "postcard"
+        ],
+        "examples": [
+          {
+            "vernacular": "No me sceye for l'argent por ediçon com firvold.",
+            "english": "I could only afford to publish at sixteenmo size."
+          }
+        ]
+      }
+    ],
+    "et": "from Dench [Danish] bog firvold \"sixteenmo book\", literally \"four-fold\". It is parallel to trevold \"novel\", which entered Borlish with the same seventeenth-century book trade. The chapbook and prayer-book senses date from the seventeenth and eighteenth centuries, when cheap popular printing was often in sixteenmo or smaller. Stationers sold blank books of the same size, which gave the notebook sense in the eighteenth or nineteenth century. The postcard sense is from the late nineteenth century, because early picture cards were printed sixteen to a sheet and cut down.",
+    "mn": [
+      "trevold"
+    ]
+  },
+  {
     "lx": "fis",
     "senses": [
       {
@@ -43335,7 +43414,7 @@
         ],
         "examples": [
           {
-            "vernacular": "Nos s'usareu l'ignifex posc y kenonaut arra dou gyr may complið.",
+            "vernacular": "Nos s'usareu l'ignifer posc y kenonaut arra dou gyr may complið.",
             "english": "We will run out of oxygen when the ship has completed two more orbits."
           }
         ]
@@ -46456,7 +46535,7 @@
     "et": "Middle Borlish < Latin"
   },
   {
-    "lx": "ignifex",
+    "lx": "ignifer",
     "senses": [
       {
         "ps": "n",
@@ -56836,6 +56915,26 @@
     "et": "Old Borlish"
   },
   {
+    "lx": "maissem",
+    "senses": [
+      {
+        "ps": "adj",
+        "ge": [
+          "bigger",
+          "more",
+          "greater"
+        ]
+      },
+      {
+        "ps": "adv",
+        "ge": [
+          "more often"
+        ]
+      }
+    ],
+    "et": "Latin maximus"
+  },
+  {
     "lx": "maistr",
     "senses": [
       {
@@ -58426,26 +58525,6 @@
     "et": "Old Borlish < Latin"
   },
   {
-    "lx": "massem",
-    "senses": [
-      {
-        "ps": "adj",
-        "ge": [
-          "bigger",
-          "more",
-          "greater"
-        ]
-      },
-      {
-        "ps": "adv",
-        "ge": [
-          "more often"
-        ]
-      }
-    ],
-    "et": "Latin maximus"
-  },
-  {
     "lx": "massoir",
     "senses": [
       {
@@ -58535,6 +58614,32 @@
       }
     ],
     "et": "Latin < Ancient Greek"
+  },
+  {
+    "lx": "mathematicorret",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "Little Mathematician",
+          "whiz kid",
+          "prodigy",
+          "wunderkind",
+          "seventeen-year cicada",
+          "periodical cicada"
+        ],
+        "examples": [
+          {
+            "vernacular": "L'oc stað smargoirn l'eç mathematicorret.",
+            "english": "The seventeen-year cicadas emerged that summer."
+          }
+        ]
+      }
+    ],
+    "et": "diminutive of mathematicour \"mathematician\", originally as the epithet of Tecla Savournin. It was soon applied to other precocious children, at first in joking comparison. The cicada sense dates from the nineteenth century, after Savournin's correct prediction of the insects' return in 1817.",
+    "mn": [
+      "mathematicour"
+    ]
   },
   {
     "lx": "mathematicour",
@@ -68830,6 +68935,37 @@
     "et": "Middle Borlish < Latin < Ancient Greek"
   },
   {
+    "lx": "palindrom",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "half turn",
+          "one-eighty",
+          "reversible",
+          "return ticket",
+          "involution",
+          "self-inverse",
+          "element of order two",
+          "rocker switch",
+          "toggle switch",
+          "bistable",
+          "flip-flop",
+          "ROT13",
+          "Atbash",
+          "reciprocal cipher"
+        ],
+        "examples": [
+          {
+            "vernacular": "Nos enscifraum y soluçon dy kivougl ne palindrom.",
+            "english": "We encoded the answer to the puzzle in ROT13."
+          }
+        ]
+      }
+    ],
+    "et": "a learned borrowing via Scholastic Latin palindromus from Greek παλίνδρομος • palíndromos \"running back again\", from πάλιν • pálin \"back, again\" and δρόμος • drómos \"running, course\". The senses of a half turn and a reversible garment are early modern. The ticket sense is nineteenth-century railway jargon, as is the mathematical sense, while the switch and cryptographic senses come from the early twentieth-century electrical trade."
+  },
+  {
     "lx": "pall'envars",
     "senses": [
       {
@@ -71706,6 +71842,43 @@
       }
     ],
     "et": "via Old Borlish pereð, paired \"bulkhead\" from Latin pariēs \"wall\". This was outcompeted outside nautical contexts by the descendant of Latin mūrus \"wall (orig. of a town or city)\". The word's anatomical sense is first attested from the seventeenth century in translation from Scholastic Latin."
+  },
+  {
+    "lx": "peregrin",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "alien",
+          "non-citizen",
+          "foreign word",
+          "unassimilated loan",
+          "Fremdwort"
+        ]
+      },
+      {
+        "ps": "adj",
+        "ge": [
+          "peregrine",
+          "vagrant",
+          "accidental",
+          "stray",
+          "twelve-tone",
+          "dodecaphonic",
+          "atonal"
+        ],
+        "examples": [
+          {
+            "vernacular": "Sy caum peregrin de samfoin vogdau jug l'oç hal.",
+            "english": "Her twelve-tone bagpipe piece emptied the hall at once."
+          }
+        ]
+      }
+    ],
+    "et": "a learned borrowing from Latin peregrīnus \"foreign; foreigner\", from peregrē \"abroad\". The word is a doublet of inherited parrin \"pilgrim\". The legal sense comes from medieval study of Roman law, and the astrological sense from twelfth-century translations, probably rendering Arabic غَرِيب • gharīb \"stranger\". The linguistic and natural-history senses are nineteenth-century, while the musical sense is twentieth-century, borrowed from the astrological one via equating the twelve signs of the zodiac with the twelve tones of an octave.",
+    "mn": [
+      "parrin"
+    ]
   },
   {
     "lx": "perfonctoir",
@@ -78031,7 +78204,56 @@
         ]
       }
     ],
-    "et": "Old Borlish < Latin"
+    "et": "Old Borlish < Latin",
+    "subentries": [
+      {
+        "lx": "quïsc",
+        "senses": [
+          {
+            "ps": "n",
+            "ge": [
+              "putting out",
+              "extinguishing"
+            ]
+          }
+        ],
+        "et": "deverbal from quïr"
+      }
+    ]
+  },
+  {
+    "lx": "quïsc de foyer",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "closing time",
+          "last orders",
+          "lights out",
+          "eleventh hour",
+          "last minute",
+          "crunch time",
+          "cramming",
+          "all-nighter",
+          "Torschlusspanik",
+          "lame duck",
+          "lame-duck session",
+          "standby fare",
+          "on-the-day discount"
+        ],
+        "examples": [
+          {
+            "vernacular": "Y concort frail fo sauvað ag quïsc de foyer.",
+            "english": "The fragile deal was saved at the eleventh hour."
+          }
+        ]
+      }
+    ],
+    "et": "idiom literally meaning \"putting-out of the hearth\", originally the evening bell telling households and inns to cover their fires. The noun quïsc is a deverbal from quïr \"put out, turn off\", from Latin quiēscō \"I rest, fall quiet\", while foyer \"hearth\" descends from Vulgar Latin focārium. The sense \"last moment\" is probably early modern, and the sense of cramming dates from the nineteenth century. The emotional, political and travel-trade senses are all twentieth-century jargon which have entered wider use.",
+    "mn": [
+      "quïr",
+      "foyer"
+    ]
   },
   {
     "lx": "quïscour",
@@ -107049,6 +107271,52 @@
       }
     ],
     "et": "French < Italian < Old German < Latin"
+  },
+  {
+    "lx": "zeucr",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "goose",
+          "gander",
+          "goose fat",
+          "lard",
+          "dripping",
+          "flab",
+          "spare weight",
+          "body fat"
+        ]
+      }
+    ],
+    "et": "from Old Borlish (a)zircle, from Latin ānserculus \"small goose\", a diminutive of anser \"goose\". In the sense of \"fat\" seen from the eighteenth century."
+  },
+  {
+    "lx": "zeucr Michælin",
+    "senses": [
+      {
+        "ps": "n",
+        "ge": [
+          "Michaelmas goose",
+          "stubble goose",
+          "fresher",
+          "first-year",
+          "freshman fifteen",
+          "puppy fat",
+          "baby fat"
+        ],
+        "examples": [
+          {
+            "vernacular": "Je Naðal la vis ig sell'heir ayen y zeucr Michælin ja caut.",
+            "english": "At Christmas she saw her sons had put on the freshman fifteen."
+          }
+        ]
+      }
+    ],
+    "et": "idiom literally meaning \"Michaelmas goose\", the feast of St Michael (29th of September) being a day on which rent was sometimes traditionally paid in geese. The noun zeucr descends from Old Borlish (a)zircle, from Latin ānserculus \"small goose\", while Michælin is an adjectival derivative from the name Michæl. The student sense arose as university slang among Vithor students in the eighteenth century. The weight senses were inspired and reinforced by zeucr's extended senses of \"goose fat, lard; flab\".",
+    "mn": [
+      "zeucr"
+    ]
   },
   {
     "lx": "zijub",
