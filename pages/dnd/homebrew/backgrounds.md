@@ -19,6 +19,31 @@ The sixteen backgrounds in the 2024 *Player's Handbook* each cover a unique comb
 
 <section class="hb-panel" markdown="1">
 
+## <span class="hb-tag">STR · CON · CHA</span> Contender
+
+<dl class="hb-statline">
+  <dt>Abilities</dt>
+  <dd>Strength, Constitution, Charisma</dd>
+  <dt>Feat</dt>
+  <dd>Savage Attacker</dd>
+  <dt>Skills</dt>
+  <dd>Athletics, Performance</dd>
+  <dt>Tool</dt>
+  <dd>Smith's Tools</dd>
+  <dt>Equipment</dt>
+  <dd>Choose A or B: (A) Spear, Smith's Tools, Costume, Healer's Kit, Traveler's Clothes, 15 GP; or (B) 50 GP</dd>
+</dl>
+
+<div class="hb-panel-flavour" markdown="1">
+
+You fought for the roar of the crowd. Whether in a grand coliseum or a fighting pit behind a dockside tavern, you learned that surviving a bout was only half the job—the other half was making the audience love you for it. Between matches you repaired your own arms and armor, tended your wounds, and studied your rivals. You carry the scars of your victories and the showmanship that earned you your freedom, your fame, or both.
+
+</div>
+
+</section>
+
+<section class="hb-panel" markdown="1">
+
 ## <span class="hb-tag">DEX · INT · CHA</span> Gambler
 
 <dl class="hb-statline">
@@ -37,31 +62,6 @@ The sixteen backgrounds in the 2024 *Player's Handbook* each cover a unique comb
 <div class="hb-panel-flavour" markdown="1">
 
 You made your living at the gaming table, where quick fingers, a quicker mind, and an honest-looking face were worth more than any trade. You learned to count cards and calculate odds without moving your lips, to read an opponent's tell across a smoky room, and to smile warmly while holding a hand worth a season's wages. Some nights you left rich; other nights you left through the window. Either way, you learned that fortune favors those who make their own luck.
-
-</div>
-
-</section>
-
-<section class="hb-panel" markdown="1">
-
-## <span class="hb-tag">STR · CON · CHA</span> Gladiator
-
-<dl class="hb-statline">
-  <dt>Abilities</dt>
-  <dd>Strength, Constitution, Charisma</dd>
-  <dt>Feat</dt>
-  <dd>Savage Attacker</dd>
-  <dt>Skills</dt>
-  <dd>Athletics, Performance</dd>
-  <dt>Tool</dt>
-  <dd>Smith's Tools</dd>
-  <dt>Equipment</dt>
-  <dd>Choose A or B: (A) Spear, Smith's Tools, Costume, Healer's Kit, Traveler's Clothes, 15 GP; or (B) 50 GP</dd>
-</dl>
-
-<div class="hb-panel-flavour" markdown="1">
-
-You fought for the roar of the crowd. Whether in a grand coliseum or a fighting pit behind a dockside tavern, you learned that surviving a bout was only half the job—the other half was making the audience love you for it. Between matches you repaired your own arms and armor, tended your wounds, and studied your rivals. You carry the scars of your victories and the showmanship that earned you your freedom, your fame, or both.
 
 </div>
 
