@@ -135,3 +135,45 @@ describe('the ring', () => {
     }
   });
 });
+
+describe('the ring chevrons', () => {
+  const verts = clock.ringVertices();
+  const chevrons = clock.ringChevrons();
+
+  test('has one three-point chevron at every ring vertex', () => {
+    expect(chevrons).toHaveLength(100);
+    chevrons.forEach(([p1, corner, p2], k) => {
+      expect(corner).toEqual(verts[k]);
+      expect(p1).toHaveLength(2);
+      expect(p2).toHaveLength(2);
+    });
+  });
+
+  test('arms have uniform length and lie along the zigzag edges without touching', () => {
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const arm = 0.030 * 180;
+    chevrons.forEach(([p1, corner, p2], k) => {
+      const prev = verts[(k + 99) % 100];
+      const next = verts[(k + 1) % 100];
+      expect(dist(corner, p1)).toBeCloseTo(arm, 9);
+      expect(dist(corner, p2)).toBeCloseTo(arm, 9);
+      // Endpoints lie on the segments toward prev and next, leaving a gap between neighbours
+      expect(dist(corner, p1) + dist(p1, prev)).toBeCloseTo(dist(corner, prev), 9);
+      expect(dist(corner, p2) + dist(p2, next)).toBeCloseTo(dist(corner, next), 9);
+      expect(2 * arm).toBeLessThan(dist(corner, next));
+    });
+  });
+
+  test('is symmetric about the vertical axis', () => {
+    for (let k = 1; k < 50; k++) {
+      const [a1, ac, a2] = chevrons[k];
+      const [b1, bc, b2] = chevrons[100 - k];
+      expect(ac[0] - 200).toBeCloseTo(200 - bc[0], 9);
+      expect(ac[1]).toBeCloseTo(bc[1], 9);
+      expect(a1[0] - 200).toBeCloseTo(200 - b2[0], 9);
+      expect(a1[1]).toBeCloseTo(b2[1], 9);
+      expect(a2[0] - 200).toBeCloseTo(200 - b1[0], 9);
+      expect(a2[1]).toBeCloseTo(b1[1], 9);
+    }
+  });
+});

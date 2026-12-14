@@ -8,12 +8,13 @@
 //
 // The face is the canonical 10-hour half-day dial — the hour hand turns twice a
 // day, hour marks fall every tenth vertex, and a small aperture at the foot of
-// the dial stands in for am/pm. The ring is one closed 100-vertex polygon in the
-// inward-toothed variant: the outer silhouette is the odd seconds, the notches
-// are the minutes, and the deepest notches are the hours. Each hand terminates
-// on the radius it reads, and the numerals sit outside the ring, in the annulus
-// the inverted geometry leaves empty. The dial is numbered from zero, 0 at the
-// top, so it does not borrow the 12-at-the-top of our own clocks.
+// the dial stands in for am/pm. The ring is a 100-vertex inward-toothed layout
+// reduced to v-shaped chevrons at each corner (without the connecting straight
+// lines): the outer chevrons mark the odd seconds, the inner ones the minutes,
+// and the deepest ones the hours. Each hand terminates on the radius it reads,
+// and the numerals sit outside the ring, in the annulus the inverted geometry
+// leaves empty. The dial is numbered from zero, 0 at the top, so it does not
+// borrow the 12-at-the-top of our own clocks.
 //
 // The digital readout below the dial gives the whole 20-hour count, 00 to 19,
 // rather than the dial's half-day reading: the two are meant to be read
@@ -124,6 +125,7 @@
     second:   0.872,   // outer silhouette: the odd seconds
     minute:   0.772,   // notch: the fifty minute divisions
     hour:     0.700,   // deepest notch: the ten hour divisions
+    chevron:  0.030,   // arm length of each corner chevron along the zigzag edges
     handHour: 0.489,
     aperture: 0.350,
     tail:     0.100,
@@ -149,6 +151,31 @@
     return out;
   }
 
+  // One v-shaped chevron at each corner of the ring: two short arms of length
+  // F.chevron * R along the incoming and outgoing edges of the zigzag, leaving
+  // the corners intact without the connecting straight lines.
+  function ringChevrons() {
+    var verts = ringVertices();
+    var n = verts.length;
+    var arm = F.chevron * R;
+    var out = [];
+    for (var k = 0; k < n; k++) {
+      var prev = verts[(k - 1 + n) % n];
+      var curr = verts[k];
+      var next = verts[(k + 1) % n];
+      var dx1 = prev[0] - curr[0], dy1 = prev[1] - curr[1];
+      var d1 = Math.sqrt(dx1 * dx1 + dy1 * dy1);
+      var dx2 = next[0] - curr[0], dy2 = next[1] - curr[1];
+      var d2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+      out.push([
+        [curr[0] + dx1 / d1 * arm, curr[1] + dy1 / d1 * arm],
+        curr,
+        [curr[0] + dx2 / d2 * arm, curr[1] + dy2 / d2 * arm]
+      ]);
+    }
+    return out;
+  }
+
   // ---------- rendering ----------
   function n2(x) { return Math.round(x * 100) / 100; }
   function pt(p) { return n2(p[0]) + ',' + n2(p[1]); }
@@ -162,9 +189,11 @@
   }
 
   function dialMarkup() {
-    var i, points = [];
-    var verts = ringVertices();
-    for (i = 0; i < verts.length; i++) { points.push(pt(verts[i])); }
+    var i, segs = [];
+    var chevrons = ringChevrons();
+    for (i = 0; i < chevrons.length; i++) {
+      segs.push('M' + pt(chevrons[i][0]) + 'L' + pt(chevrons[i][1]) + 'L' + pt(chevrons[i][2]));
+    }
 
     // Numerals 1–9 outside the hour notches, and 0 at the top: the dial counts
     // from zero rather than borrowing the 12-at-the-top of our own clocks.
@@ -190,7 +219,7 @@
     return '' +
       '<svg class="zz-dial" viewBox="0 0 ' + VIEW + ' ' + VIEW + '" aria-hidden="true" focusable="false">' +
         '<circle class="zz-face" cx="' + CX + '" cy="' + CY + '" r="' + F.bezel * R + '"/>' +
-        '<polygon class="zz-ring" points="' + points.join(' ') + '"/>' +
+        '<path class="zz-ring" d="' + segs.join(' ') + '"/>' +
         '<g class="zz-numerals">' + numerals + '</g>' +
         '<rect class="zz-aperture-box" x="' + (CX - 16) + '" y="' + n2(apY - 10) + '" width="32" height="20" rx="4"/>' +
         '<text class="zz-aperture" x="' + CX + '" y="' + n2(apY) + '" text-anchor="middle" dominant-baseline="central">' + HALF_GLYPH[0] + '</text>' +
@@ -311,7 +340,8 @@
       fields: fields,
       format: format,
       angles: angles,
-      ringVertices: ringVertices
+      ringVertices: ringVertices,
+      ringChevrons: ringChevrons
     };
   }
 })();
