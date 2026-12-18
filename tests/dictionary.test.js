@@ -46,7 +46,17 @@ describe('Borlish Dictionary', () => {
         senses: [{ ps: 'n', ge: ['arrival'] }],
         subentries: [{ lx: 'alant a haun', senses: [{ ps: 'n', ge: ['landfall'] }], et: 'collocation' }]
       },
-      { lx: 'Aost', senses: [{ ps: 'n', ge: ['August'] }], sd: ['Months'] }
+      { lx: 'Aost', senses: [{ ps: 'n', ge: ['August'] }], sd: ['Months'] },
+      { lx: 'sec', senses: [{ ps: 'adj', ge: ['dry (rare)'] }] },
+      { lx: 'seç', senses: [{ ps: 'n', ge: ['cut', 'café'] }] },
+      {
+        lx: 'bas',
+        senses: [{ ps: 'adj', ge: ['low'] }],
+        subentries: [
+          { lx: 'a bas', senses: [{ ps: 'adv', ge: ['down'] }] },
+          { lx: 'a caf bas', senses: [{ ps: 'adv', ge: ['headlong'] }] }
+        ]
+      }
     ];
 
     fetch.mockResolvedValue({
@@ -73,9 +83,42 @@ describe('Borlish Dictionary', () => {
     await flushPromises();
     expect(fetch).toHaveBeenCalledWith('/assets/boralverse/borlish-dictionary.json');
 
-    // Check if status is updated (assuming successful load)
+    // Check if status is updated with total, main, and subentry counts
     const status = document.getElementById('dict-status');
-    expect(status.textContent).toBe('8 entries.');
+    expect(status.textContent).toBe('14 entries (11 main, 3 subentries).');
+  });
+
+  test('omits subentry breakdown when there are no subentries', async () => {
+    fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        { lx: 'glarb', senses: [{ ps: 'n', ge: ['a small creature'] }] },
+        { lx: 'zort', senses: [{ ps: 'interj', ge: ['sound of a horn'] }] }
+      ]
+    });
+    jest.resetModules();
+    Dictionary = require('../assets/js/dictionary.js');
+    await flushPromises();
+
+    expect(document.getElementById('dict-status').textContent).toBe('2 entries.');
+  });
+
+  test('uses singular subentry wording when there is one subentry', async () => {
+    fetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => [
+        {
+          lx: 'alant',
+          senses: [{ ps: 'n', ge: ['arrival'] }],
+          subentries: [{ lx: 'alant a haun', senses: [{ ps: 'n', ge: ['landfall'] }] }]
+        }
+      ]
+    });
+    jest.resetModules();
+    Dictionary = require('../assets/js/dictionary.js');
+    await flushPromises();
+
+    expect(document.getElementById('dict-status').textContent).toBe('2 entries (1 main, 1 subentry).');
   });
 
   const search = (query, mode = 'borlish') => {
@@ -222,6 +265,72 @@ describe('Borlish Dictionary', () => {
     input.dispatchEvent(new Event('input'));
     expect(results.innerHTML).toBe('');
     expect(document.getElementById('dict-status').textContent).toBe('No matches found.');
+  });
+
+  test('supports * wildcard and anchors for phrase searches like "a *"', async () => {
+    await flushPromises();
+    const results = search('"a *"');
+    const heads = Array.from(results.querySelectorAll('.dict-lx')).map(el => el.textContent);
+
+    expect(heads).toEqual(['a tug', 'bas']);
+    expect(heads).not.toContain('alant');
+  });
+
+  test('preserves trailing space after leading quote for prefix phrase search', async () => {
+    await flushPromises();
+    const results = search('"a ');
+    const heads = Array.from(results.querySelectorAll('.dict-lx')).map(el => el.textContent);
+
+    expect(heads).toEqual(['a tug', 'bas']);
+    expect(heads).not.toContain('alant');
+  });
+
+  test('supports . wildcard matching a single non-space character', async () => {
+    await flushPromises();
+    // "a ..." matches "a tug" and "a bas" (3-letter second word), not "a caf bas"
+    const results = search('"a ..."');
+    const heads = Array.from(results.querySelectorAll('.dict-lx')).map(el => el.textContent);
+    expect(heads).toEqual(['a tug', 'bas']);
+
+    // "a ......." must not cross the space inside "a caf bas"
+    const noCross = search('"a ......."');
+    expect(noCross.querySelectorAll('.dict-lx').length).toBe(0);
+    expect(document.getElementById('dict-status').textContent).toBe('No matches found.');
+  });
+
+  test('wildcard and diacritic searches use exact spelling, case-insensitively', async () => {
+    await flushPromises();
+
+    // Plain ASCII search remains diacritic-folded
+    const folded = search('"sec"');
+    expect(Array.from(folded.querySelectorAll('.dict-lx')).map(el => el.textContent))
+      .toEqual(['sec', 'seç']);
+
+    // Explicit diacritic matches exact spelling only
+    const explicit = search('"seç"');
+    expect(Array.from(explicit.querySelectorAll('.dict-lx')).map(el => el.textContent))
+      .toEqual(['seç']);
+
+    // Wildcard search matches exact spelling (c != ç) and is case-insensitive
+    const onlyC = search('"s.c"');
+    expect(Array.from(onlyC.querySelectorAll('.dict-lx')).map(el => el.textContent))
+      .toEqual(['sec']);
+
+    const onlyCedilla = search('"S.Ç"');
+    expect(Array.from(onlyCedilla.querySelectorAll('.dict-lx')).map(el => el.textContent))
+      .toEqual(['seç']);
+  });
+
+  test('supports wildcards in English search and escapes other regex metacharacters', async () => {
+    await flushPromises();
+
+    const results = search('"to *"', 'english');
+    const kws = Array.from(results.querySelectorAll('.english-keyword')).map(el => el.textContent);
+    expect(kws).toEqual(['to hop', 'to jump']);
+
+    const parens = search('dry (rare)*', 'english');
+    const parenKws = Array.from(parens.querySelectorAll('.english-keyword')).map(el => el.textContent);
+    expect(parenKws).toEqual(['dry (rare)']);
   });
 
   test('clears search', async () => {

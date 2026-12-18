@@ -36,6 +36,13 @@ description: A dictionary of the Borlish language
     </div>
 
     <div id="dict-az-strip" class="dict-az-strip" aria-label="Browse by first letter"></div>
+
+    <p class="dict-search-help">
+      Search tips: <code>.</code> = any single non-space character,
+      <code>*</code> = any sequence of characters,
+      <code>"</code> at the start or end = match edge of headword (e.g. <code>"a *"</code>).
+      Wildcards and diacritics match exact spelling (<code>ç</code> &ne; <code>c</code>).
+    </p>
   </div>
 
   <div id="dict-status" class="dict-status" role="status" aria-live="polite">Loading…</div>

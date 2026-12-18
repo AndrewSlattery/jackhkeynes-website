@@ -32,9 +32,14 @@ var BorlishDictionary = (function () {
     return v == null ? [] : Array.isArray(v) ? v : [v];
   }
 
-  // The entry itself followed by its subentries.
+  // The entry itself followed by all of its subentries.
   function recordsOf(entry) {
-    return [entry].concat(asArray(entry.subentries));
+    var out = [entry];
+    var subs = asArray(entry.subentries);
+    for (var i = 0; i < subs.length; i++) {
+      out = out.concat(recordsOf(subs[i]));
+    }
+    return out;
   }
 
   function entryHasPos(entry, filter) {
@@ -51,6 +56,26 @@ var BorlishDictionary = (function () {
       .toLowerCase()
       .replace(/æ/g, 'ae')
       .replace(/œ/g, 'oe');
+  }
+
+  function normalizeLower(s) {
+    return (s == null ? '' : String(s)).normalize('NFC').toLowerCase();
+  }
+
+  function formatCount(n) {
+    return n.toLocaleString('en-US');
+  }
+
+  function summaryStatus() {
+    var main = dictionaryData.length;
+    var total = main + totalSubentries;
+    if (totalSubentries === 0) {
+      return formatCount(total) + (total === 1 ? ' entry.' : ' entries.');
+    }
+    return formatCount(total) + ' entries ('
+      + formatCount(main) + ' main, '
+      + formatCount(totalSubentries) + (totalSubentries === 1 ? ' subentry' : ' subentries')
+      + ').';
   }
 
   // Fold a string while building a folded-index -> original-index map.
@@ -160,7 +185,8 @@ var BorlishDictionary = (function () {
 
   // ----- STATE -----
   var dictionaryData = [];
-  var englishIndex = {};      // foldedKey -> { display, refs: [{ entry, record, ps: [] }] }
+  var totalSubentries = 0;
+  var englishIndex = {};      // foldedKey -> { display, raws: [], refs: [{ entry, record, ps: [] }] }
   var englishKeys = [];       // sorted folded keys
   var lxLookup = {};          // foldedLx -> headword (entry or subentry) as written
   var posList = [];           // unique parts of speech (sorted)
@@ -219,7 +245,9 @@ var BorlishDictionary = (function () {
   // the senses that carry the gloss.
   function indexGloss(gloss, entry, record, ps) {
     var k = fold(gloss);
-    var item = englishIndex[k] || (englishIndex[k] = { display: gloss, refs: [] });
+    var raw = normalizeLower(gloss);
+    var item = englishIndex[k] || (englishIndex[k] = { display: gloss, raws: [], refs: [] });
+    if (item.raws.indexOf(raw) === -1) item.raws.push(raw);
     var ref = null;
     for (var i = 0; i < item.refs.length; i++) {
       if (item.refs[i].record === record) { ref = item.refs[i]; break; }
@@ -231,6 +259,7 @@ var BorlishDictionary = (function () {
   function buildIndices() {
     englishIndex = {};
     lxLookup = {};
+    totalSubentries = 0;
     var posSet = {};
     var i, entry;
     // Main headwords first, so they win lxLookup over identically spelled subentries.
@@ -243,13 +272,16 @@ var BorlishDictionary = (function () {
     for (i = 0; i < dictionaryData.length; i++) {
       entry = dictionaryData[i];
       entry._heads = [];
+      entry._headsRaw = [];
       entry._pos = [];
       entry._domains = [];
       var records = recordsOf(entry);
+      totalSubentries += records.length - 1;
       for (var r = 0; r < records.length; r++) {
         var rec = records[r];
         var recFold = fold(rec.lx);
         entry._heads.push(recFold);
+        entry._headsRaw.push(normalizeLower(rec.lx));
         if (!lxLookup[recFold]) lxLookup[recFold] = rec.lx;
         var sds = asArray(rec.sd);
         for (var d = 0; d < sds.length; d++) {
@@ -469,24 +501,94 @@ var BorlishDictionary = (function () {
       performSearch(p.q, false);
     } else {
       searchInput.value = '';
-      statusDiv.textContent = dictionaryData.length + ' entries.';
+      statusDiv.textContent = summaryStatus();
       resultsDiv.innerHTML = '';
       updateAzActive();
     }
   }
 
   // ----- SEARCH -----
-  function rankMatch(haystackFold, qFold, strictStart, strictEnd) {
-    if (strictStart && strictEnd) return haystackFold === qFold ? 0 : -1;
-    if (strictStart) return haystackFold.indexOf(qFold) === 0 ? 0 : -1;
+  // Convert a wildcard pattern body (quotes already stripped) to a regex source:
+  //   . = any single non-space character
+  //   * = any sequence of characters (including spaces)
+  // All other regex metacharacters are escaped for safety.
+  function wildcardBodyToRegex(body) {
+    var escaped = body.replace(/([\\^$|?+()[\]{}])/g, '\\$1');
+    escaped = escaped.replace(/\./g, '[^ ]');
+    escaped = escaped.replace(/\*+/g, '.*');
+    return escaped;
+  }
+
+  function rankMatch(haystack, needle, strictStart, strictEnd) {
+    if (strictStart && strictEnd) return haystack === needle ? 0 : -1;
+    if (strictStart) return haystack.indexOf(needle) === 0 ? 0 : -1;
     if (strictEnd) {
-      var n = haystackFold.length - qFold.length;
-      return n >= 0 && haystackFold.indexOf(qFold, n) === n ? 0 : -1;
+      var n = haystack.length - needle.length;
+      return n >= 0 && haystack.indexOf(needle, n) === n ? 0 : -1;
     }
-    if (haystackFold === qFold) return 0;
-    if (haystackFold.indexOf(qFold) === 0) return 1;
-    if (haystackFold.indexOf(qFold) !== -1) return 2;
+    if (haystack === needle) return 0;
+    if (haystack.indexOf(needle) === 0) return 1;
+    if (haystack.indexOf(needle) !== -1) return 2;
     return -1;
+  }
+
+  function parseQuery(query) {
+    if (!query || !query.trim()) return null;
+    var trimmed = query.trim();
+    var strictStart = trimmed.charAt(0) === '"';
+    var strictEnd = trimmed.length > 1 && trimmed.charAt(trimmed.length - 1) === '"';
+    var body;
+    if (strictStart && strictEnd) {
+      body = trimmed.slice(1, -1);
+    } else if (strictStart) {
+      body = query.replace(/^\s*"/, '');
+    } else if (strictEnd) {
+      body = query.replace(/"\s*$/, '');
+    } else {
+      body = trimmed;
+    }
+    if (!body) return null;
+
+    var lower = normalizeLower(body);
+    var folded = fold(body);
+    var hasWildcard = lower.indexOf('*') !== -1 || lower.indexOf('.') !== -1;
+    // Wildcard queries and queries with explicit diacritics/ligatures match exact
+    // spelling (case-insensitive), so ç matches only ç and c matches only c.
+    // Plain ASCII queries stay diacritic-folded for convenience.
+    var exact = hasWildcard || folded !== lower;
+
+    if (!hasWildcard) {
+      var needle = exact ? lower : folded;
+      if (!needle) return null;
+      return {
+        exact: exact,
+        rank: function (haystack) {
+          return rankMatch(haystack, needle, strictStart, strictEnd);
+        }
+      };
+    }
+
+    var src = wildcardBodyToRegex(lower);
+    var fullRe = new RegExp('^' + src + '$');
+    var startRe = strictEnd ? null : new RegExp('^' + src);
+    var endRe = (strictEnd && !strictStart) ? new RegExp(src + '$') : null;
+    var anyRe = (!strictStart && !strictEnd) ? new RegExp(src) : null;
+
+    return {
+      exact: true,
+      rank: function (haystack) {
+        if (strictStart && strictEnd) {
+          if (haystack === lower) return 0;
+          return fullRe.test(haystack) ? 1 : -1;
+        }
+        if (strictStart) return startRe.test(haystack) ? 0 : -1;
+        if (strictEnd) return endRe.test(haystack) ? 0 : -1;
+        if (fullRe.test(haystack)) return 0;
+        if (startRe.test(haystack)) return 1;
+        if (anyRe.test(haystack)) return 2;
+        return -1;
+      }
+    };
   }
 
   function performSearch(query, push) {
@@ -501,36 +603,31 @@ var BorlishDictionary = (function () {
       return;
     }
 
-    var q = query.trim();
-    var strictStart = q.charAt(0) === '"';
-    var strictEnd = q.length > 1 && q.charAt(q.length - 1) === '"';
-    if (strictStart) q = q.substring(1);
-    if (strictEnd) q = q.substring(0, q.length - 1);
-    var qFold = fold(q);
-
+    var matcher = parseQuery(query);
     writeHash(push);
 
-    if (!qFold) {
+    if (!matcher) {
       statusDiv.textContent = 'Type to search...';
       return;
     }
 
     if (currentMode === 'borlish') {
-      searchBorlish(qFold, strictStart, strictEnd);
+      searchBorlish(matcher);
     } else {
-      searchEnglish(qFold, strictStart, strictEnd);
+      searchEnglish(matcher);
     }
   }
 
-  function searchBorlish(qFold, strictStart, strictEnd) {
+  function searchBorlish(matcher) {
     var matches = [];
     for (var i = 0; i < dictionaryData.length; i++) {
       var entry = dictionaryData[i];
       if (currentPos && !entryHasPos(entry, currentPos)) continue;
       // Best rank across the headword and any subentry headwords
+      var heads = matcher.exact ? entry._headsRaw : entry._heads;
       var best = -1;
-      for (var h = 0; h < entry._heads.length; h++) {
-        var r = rankMatch(entry._heads[h], qFold, strictStart, strictEnd);
+      for (var h = 0; h < heads.length; h++) {
+        var r = matcher.rank(heads[h]);
         if (r !== -1 && (best === -1 || r < best)) best = r;
       }
       if (best !== -1) matches.push({ entry: entry, rank: best });
@@ -557,14 +654,23 @@ var BorlishDictionary = (function () {
     return ref.ps.indexOf(currentPos) !== -1;
   }
 
-  function searchEnglish(qFold, strictStart, strictEnd) {
+  function searchEnglish(matcher) {
     var matches = [];
     for (var i = 0; i < englishKeys.length; i++) {
       var key = englishKeys[i];
-      var r = rankMatch(key, qFold, strictStart, strictEnd);
+      var item = englishIndex[key];
+      var r = -1;
+      if (matcher.exact) {
+        for (var j = 0; j < item.raws.length; j++) {
+          var rr = matcher.rank(item.raws[j]);
+          if (rr !== -1 && (r === -1 || rr < r)) r = rr;
+        }
+      } else {
+        r = matcher.rank(key);
+      }
       if (r === -1) continue;
-      if (currentPos && !englishIndex[key].refs.some(refHasPos)) continue;
-      matches.push({ key: key, display: englishIndex[key].display, rank: r });
+      if (currentPos && !item.refs.some(refHasPos)) continue;
+      matches.push({ key: key, display: item.display, rank: r });
     }
     matches.sort(function (a, b) {
       return a.rank - b.rank || a.key.localeCompare(b.key);
@@ -610,7 +716,7 @@ var BorlishDictionary = (function () {
     currentBrowseLetter = '';
     currentDomain = '';
     resultsDiv.innerHTML = '';
-    statusDiv.textContent = dictionaryData.length + ' entries.';
+    statusDiv.textContent = summaryStatus();
     writeHash(true);
     updateAzActive();
   }
