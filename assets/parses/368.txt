@@ -3,10 +3,10 @@ ACROSS
  7. T_ I_ F_ F_ = TIFF <argument>
  8. SCA inside RALLY = RASCALLY <behaving like blackguards>
  9. MUNDANE* outside S = AMUNDSEN <Pole explorer>
-11. (THEORY - THE) X = ORYX <antelope>
+11. (THEORY X) - THE = ORYX <antelope>
 12. <capital city> ASTANA = (.o)AST ANA(r.)
-14. _A inside ANNUL = ANNUAL <publication>
-16. <verify identity of> CARD <Jack, perhaps>
+14. ANNUL outside A = ANNUAL <publication>
+16. <verify identity of> CARD <jack, perhaps>
 18. <spread rumours> GOSSIPED = SPIES* inside GOD
 20. <miser> EBENEZER = BEEN* EZ ←RE←
 22. <tip> LIST = "LISZT"
@@ -16,7 +16,7 @@ DOWN
  1. TWIX MAS_ = TWIXMAS <some days before the New Year>
  2. <small and delicate> ELFIN = ←(.o)NI FLE(e.)←
  3. FIR[-e] = FIR <wood>
- 4. <adoring cries> HOSANNAHS = NA inside (NOSH HAS)*
+ 4. <cheers which praise> HOSANNAHS = SHONA* + NA HS
  5. I_ D_A_H _O_ A_N_ = IDAHOAN <like Ezra Pound?>
  6. <prickly tree> HOLLY = [-w]HOLLY
 10. <one who might consider the Sun> STARGAZER = (ERSATZ RAG)*
